@@ -27,10 +27,10 @@ class Passage {
 
       const template = _.template(_.unescape(source || this.source));
 
-      this._parsed = this._processLinks(template(data));
+      this._parsed = template;
     }
 
-    return this._parsed;
+    return this._processLinks(this._parsed(data));
   }
 
   _processLinks(text) {
